@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <h1 class="title">Daftar Buku</h1>
+    {% for message in get_flashed_messages() %}
+    <p class="flash" role="status">{{ message }}</p>
+    {% endfor %}
+    <a class="btn primary" href="{{ url_for('add') }}">➕ Tambah Buku</a>
+    <div class="card-list">
+        {% for b in books %}
+        <article class="card">
+            <h2>{{ b.judul }}</h2>
+            <p>{{ b.penulis }}</p>
+            <div class="card-actions">
+                <a class="btn" href="{{ url_for('edit', id=b.id) }}">Edit</a>
+                <details>
+                    <summary class="btn danger">Hapus</summary>
+                    <form method="post" action="{{ url_for('delete', id=b.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn danger">Ya, hapus</button>
+                    </form>
+                </details>
+            </div>
+        </article>
+        {% else %}
+        <p class="empty">Belum ada buku 📭</p>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <h1 class="title">Edit Buku</h1>
+    {% for error in errors %}
+    <p class="flash error" role="alert">{{ error }}</p>
+    {% endfor %}
+    <form method="post" class="form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="judul">Judul</label>
+        <input type="text" id="judul" name="judul" value="{{ book.judul }}" maxlength="100" required autofocus>
+        <label for="penulis">Penulis</label>
+        <input type="text" id="penulis" name="penulis" value="{{ book.penulis }}" maxlength="100" required>
+        <div class="form-actions">
+            <button type="submit" class="btn primary">Update</button>
+            <a class="btn" href="{{ url_for('index') }}">Kembali</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
